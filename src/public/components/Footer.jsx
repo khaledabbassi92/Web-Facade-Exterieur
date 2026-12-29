@@ -43,6 +43,17 @@ export default function Footer() {
     fetchTextData();
   }, []);
 
+  const isMobileOrTablet =
+    typeof navigator !== "undefined" &&
+    (/Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+  const emailHref = textData.email
+    ? isMobileOrTablet
+      ? `mailto:${textData.email.trim()}`
+      : `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(textData.email.trim())}`
+    : null;
+  const emailTarget = isMobileOrTablet ? undefined : "_blank";
+
   const services = [
     { label: "Ravalement de façade", href: "/services#ravalement-facade" },
     { label: "Isolation thermique (ITE)", href: "/services#isolation-thermique" },
