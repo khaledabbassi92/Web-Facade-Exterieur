@@ -37,7 +37,16 @@ export default function ContactPage() {
   }, []);
 
   const phoneHref = textData.phone ? `tel:${textData.phone.replace(/[^\d+]/g, "")}` : null;
-  const mailtoHref = textData.email ? `mailto:${textData.email.trim()}` : null;
+  const isMobileOrTablet =
+    typeof navigator !== "undefined" &&
+    (/Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+  const emailHref = textData.email
+    ? isMobileOrTablet
+      ? `mailto:${textData.email.trim()}`
+      : `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(textData.email.trim())}`
+    : null;
+  const emailTarget = isMobileOrTablet ? undefined : "_blank";
 
   return (
     <main className="overflow-x-hidden bg-white text-[#171717]">
@@ -128,9 +137,11 @@ export default function ContactPage() {
                   Courrier électronique
                 </h3>
 
-                {mailtoHref ? (
+                {emailHref ? (
                   <a
-                    href={mailtoHref}
+                    href={emailHref}
+                    target={emailTarget}
+                    rel={emailTarget ? "noopener noreferrer" : undefined}
                     className="mt-3 sm:mt-4 block text-base sm:text-lg font-semibold break-all text-[#171717] transition-colors hover:text-red-600"
                   >
                     {textData.email}
