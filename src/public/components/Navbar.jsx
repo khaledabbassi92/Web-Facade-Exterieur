@@ -209,7 +209,7 @@ export default function Navbar() {
                 >
                   <Phone size={14} strokeWidth={2.2} />
 
-                  <span className="whitespace-nowrap text-[11px] font-bold tracking-tight sm:text-[13px]">
+                  <span className="whitespace-nowrap text-[11px] font-bold tracking-tight max-[380px]:hidden sm:text-[13px]">
                     {phone}
                   </span>
                 </a>
