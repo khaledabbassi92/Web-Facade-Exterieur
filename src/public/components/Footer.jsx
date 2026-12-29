@@ -279,9 +279,11 @@ export default function Footer() {
               )}
 
               {/* EMAIL */}
-              {textData.email && (
+              {textData.email && emailHref && (
                 <a
-                  href={`mailto:${textData.email}`}
+                  href={emailHref}
+                  target={emailTarget}
+                  rel={emailTarget ? "noopener noreferrer" : undefined}
                   className="group flex items-center gap-3.5 border border-zinc-200 bg-zinc-50 p-3.5 transition-all duration-200 hover:border-red-200 hover:bg-red-50"
                 >
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-zinc-200 bg-white text-red-700 transition-colors group-hover:border-red-200">
